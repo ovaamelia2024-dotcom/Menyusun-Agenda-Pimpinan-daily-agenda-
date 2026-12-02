@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Kelas online Menyusun Agenda Pimpinan untuk kelas XI MPLB Fase F.">
+<title>Kelas Online | Menyusun Agenda Pimpinan</title>
+<style>
+:root{--navy:#183653;--blue:#2767a6;--teal:#17877d;--bg:#f3f6fb;--ink:#26384b;--muted:#718096;--line:#e1e8f0;--white:#fff;--soft:#eaf2fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink)}
+button{font:inherit;cursor:pointer}.app{min-height:100vh}.topbar{height:66px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;color:var(--navy)}.logo{width:37px;height:37px;border-radius:11px;background:linear-gradient(135deg,#2767a6,#17877d);color:white;display:grid;place-items:center;font-weight:900}.top-meta{font-size:13px;color:var(--muted)}
+.shell{display:grid;grid-template-columns:245px minmax(0,1fr);max-width:1440px;margin:auto;min-height:calc(100vh - 66px)}
+.sidebar{background:white;border-right:1px solid var(--line);padding:22px 14px;position:sticky;top:66px;height:calc(100vh - 66px);overflow:auto}
+.side-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#96a3b3;font-weight:800;padding:8px 12px}
+.navbtn{width:100%;border:0;background:transparent;color:#56677c;text-align:left;padding:11px 12px;border-radius:10px;display:flex;gap:12px;align-items:center;margin:2px 0;font-weight:600}
+.navbtn:hover{background:#f2f6fa}.navbtn.active{background:var(--soft);color:var(--blue)}.navicon{width:22px;text-align:center;font-size:17px}
+.sidebar-note{margin:26px 6px 0;padding:14px;background:#f4f8fb;border-radius:12px;color:var(--muted);font-size:12px}
+main{padding:30px clamp(18px,4vw,54px) 55px;max-width:1160px;width:100%;margin:auto}
+.page{display:none}.page.active{display:block}
+.eyebrow{color:var(--teal);font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(27px,4vw,38px);line-height:1.2;color:var(--navy);margin:8px 0 10px}h2{font-size:22px;color:var(--navy);margin:0 0 13px}h3{font-size:16px;color:var(--navy);margin:0 0 7px}
+p{margin:7px 0 12px}.muted{color:var(--muted)}.hero{background:linear-gradient(120deg,#183653,#28658b);color:white;border-radius:20px;padding:32px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:250px;height:250px;border:35px solid #ffffff12;border-radius:50%;right:-65px;top:-100px}
+.hero h1{color:white;max-width:650px}.hero p{color:#e2edf5;max-width:630px}.hero .eyebrow{color:#bce6e0}
+.hero-tag{display:inline-block;background:#ffffff20;border:1px solid #ffffff38;border-radius:30px;padding:5px 12px;font-size:12px;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}.stat,.panel,.lesson-card{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 5px 18px #1c3d5a08}
+.stat strong{font-size:24px;color:var(--navy);display:block}.stat span{font-size:12px;color:var(--muted)}
+.panel{margin-top:18px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}.section-head p{margin:0;color:var(--muted);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.lesson-card{display:flex;gap:14px;align-items:flex-start}.lesson-symbol{width:42px;height:42px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:20px;flex:none}.lesson-card p{font-size:13px;color:var(--muted);margin:4px 0 9px}.textbtn{border:0;background:none;padding:0;color:var(--blue);font-weight:750}
+.progress-wrap{height:8px;background:#e9eef4;border-radius:9px;overflow:hidden;margin-top:9px}.progress{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--teal));transition:width .2s}
+.callout{padding:14px 16px;border-left:4px solid var(--teal);background:#edf7f5;border-radius:9px;margin:15px 0}.warning{background:#fff8e9;border-left-color:#e5aa39}
+ol,ul{padding-left:23px}li{padding:3px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:12px 0}th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:#eef3f8;color:var(--navy)}.table-scroll{overflow:auto}
+.pill{font-size:11px;color:#126c65;background:#e7f5f2;padding:3px 9px;border-radius:20px;font-weight:800}
+.lesson-section{border-top:1px solid var(--line);padding-top:19px;margin-top:19px}.lesson-section:first-child{border:0;padding:0;margin:0}
+.video-box{background:#122b43;border-radius:15px;aspect-ratio:16/9;display:grid;place-items:center;color:white;text-align:center;padding:20px}.video-box .play{font-size:46px}.video-box p{color:#d9e5ee}.video-placeholder{max-width:520px}
+button.primary{background:var(--blue);color:white;border:0;border-radius:9px;padding:10px 16px;font-weight:750}button.primary:hover{background:#1c5289}button.light{background:#edf3f8;color:var(--navy);border:0;border-radius:9px;padding:10px 15px;font-weight:700}
+.quiz-item{border-top:1px solid var(--line);padding:16px 0}.quiz-item:first-of-type{border-top:0}.quiz-item p{font-weight:750}.option{display:block;padding:8px 10px;border-radius:8px;cursor:pointer}.option:hover{background:#f3f7fb}.option input{accent-color:var(--blue);margin-right:8px}
+.result{margin-top:14px;padding:14px;border-radius:10px;background:#edf7f5;display:none}.result.show{display:block}
+.eval-row{padding:13px 0;border-bottom:1px solid var(--line)}.eval-row label{display:flex;gap:10px;align-items:flex-start}.eval-row input{margin-top:5px;accent-color:var(--teal)}
+footer{margin-top:28px;text-align:center;color:#8794a5;font-size:12px}
+@media(max-width:800px){.shell{grid-template-columns:1fr}.sidebar{height:auto;position:sticky;top:66px;z-index:4;display:flex;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--line)}.side-label,.sidebar-note{display:none}.navbtn{width:auto;white-space:nowrap;padding:9px 12px;font-size:12px}.navicon{display:none}main{padding:20px 15px 40px}.topbar{padding:0 15px}.top-meta{display:none}}
+@media(max-width:560px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}.cards{grid-template-columns:1fr}.hero{padding:23px}.lesson-card{padding:14px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <div class="brand"><div class="logo">AP</div><span>Kelas Administrasi Perkantoran</span></div>
+ <div class="top-meta">Media Pembelajaran · Kelas XI MPLB</div>
+</header>
+<div class="shell">
+<aside class="sidebar">
+ <div class="side-label">Menu pembelajaran</div>
+ <button class="navbtn active" data-page="home"><span class="navicon">⌂</span>Beranda</button>
+ <button class="navbtn" data-page="materi"><span class="navicon">▤</span>Materi</button>
+ <button class="navbtn" data-page="video"><span class="navicon">▶</span>Video</button>
+ <button class="navbtn" data-page="kuis"><span class="navicon">☑</span>Kuis</button>
+ <button class="navbtn" data-page="evaluasi"><span class="navicon">✎</span>Evaluasi</button>
+ <div class="sidebar-note"><b>Petunjuk belajar</b><br>Pelajari materi secara berurutan, simak video, lalu kerjakan kuis dan evaluasi.</div>
+</aside>
+<main>
+<section class="page active" id="home">
+ <div class="hero">
+  <div class="eyebrow">Selamat datang di kelas online</div>
+  <h1>Menyusun Agenda Pimpinan</h1>
+  <p>Pelajari cara menyusun agenda pimpinan secara runtut, menentukan prioritas ketika jadwal berbenturan, dan mencatat kegiatan menggunakan Google Calendar.</p>
+  <span class="hero-tag">Manajemen Perkantoran · Kelas XI MPLB · Fase F</span>
+ </div>
+ <div class="stats">
+  <div class="stat"><strong>8</strong><span>Bagian materi</span></div>
+  <div class="stat"><strong>4</strong><span>Soal kuis pemahaman</span></div>
+  <div class="stat"><strong>1</strong><span>Evaluasi akhir</span></div>
+ </div>
+ <div class="panel">
+  <div class="section-head"><div><h2>Mulai pembelajaran</h2><p>Ikuti tahapan belajar berikut.</p></div><span class="pill">Alur belajar</span></div>
+  <div class="cards">
+   <div class="lesson-card"><div class="lesson-symbol">📘</div><div><h3>1. Pelajari materi</h3><p>Pahami pengertian, unsur, prinsip, dan contoh agenda pimpinan.</p><button class="textbtn" onclick="showPage('materi')">Buka materi →</button></div></div>
+   <div class="lesson-card"><div class="lesson-symbol">🎬</div><div><h3>2. Simak video</h3><p>Pelajari demonstrasi atau video pendukung penggunaan Google Calendar.</p><button class="textbtn" onclick="showPage('video')">Buka video →</button></div></div>
+   <div class="lesson-card"><div class="lesson-symbol">🧩</div><div><h3>3. Kerjakan kuis</h3><p>Uji pemahamanmu melalui soal pilihan ganda.</p><button class="textbtn" onclick="showPage('kuis')">Mulai kuis →</button></div></div>
+   <div class="lesson-card"><div class="lesson-symbol">📝</div><div><h3>4. Selesaikan evaluasi</h3><p>Periksa kembali kesiapanmu setelah mempelajari seluruh materi.</p><button class="textbtn" onclick="showPage('evaluasi')">Buka evaluasi →</button></div></div>
+  </div>
+ </div>
+ <div class="panel"><h2>Tujuan pembelajaran</h2><p>Setelah mempelajari bahan ajar ini, peserta didik mampu:</p><ol><li>Menyebutkan enam unsur agenda pimpinan dan tiga prinsip penyusunannya.</li><li>Menentukan kegiatan yang didahulukan saat jadwal berbenturan dan mencatatnya pada Google Calendar.</li></ol></div>
+</section>
+
+<section class="page" id="materi">
+ <div class="eyebrow">Modul pembelajaran</div><h1>Materi Menyusun Agenda Pimpinan</h1><p class="muted">Baca setiap bagian secara berurutan. Materi ini disusun berdasarkan bahan ajar yang diberikan.</p>
+ <div class="panel">
+  <div class="lesson-section"><h2>A. Pengertian Agenda Pimpinan</h2><p>Agenda pimpinan adalah daftar kegiatan pimpinan pada hari tertentu yang disusun berurutan menurut waktu. Sekretaris menyusunnya agar pimpinan tahu ke mana, kapan, dan bersama siapa ia bekerja pada hari itu, serta agar tidak ada kegiatan yang terlewat atau berbenturan.</p><div class="callout"><b>Contoh situasi:</b> Pukul 07.45 seorang direktur bertanya, “Hari ini saya ada acara apa saja?” Sekretaris yang menyusun agenda dengan baik dapat menjawab dalam hitungan detik. Agenda yang tidak tersusun dapat membuat pimpinan terlambat, tamu penting menunggu, dan citra perusahaan menurun.</div></div>
+  <div class="lesson-section"><h2>B. Enam Unsur Agenda Pimpinan</h2><div class="table-scroll"><table><tr><th>No.</th><th>Unsur</th><th>Kolom Google Calendar</th><th>Contoh</th></tr><tr><td>1</td><td>Hari dan tanggal</td><td>Tanggal acara</td><td>Senin, 14 Desember 2026</td></tr><tr><td>2</td><td>Waktu</td><td>Jam mulai dan selesai</td><td>08.00–09.30 WIB</td></tr><tr><td>3</td><td>Kegiatan</td><td>Judul acara</td><td>Rapat koordinasi manajer divisi</td></tr><tr><td>4</td><td>Tempat</td><td>Lokasi</td><td>Ruang Rapat Lantai 2</td></tr><tr><td>5</td><td>Pihak terkait</td><td>Tamu atau nama pada deskripsi</td><td>Para manajer divisi</td></tr><tr><td>6</td><td>Keterangan persiapan</td><td>Deskripsi dan pengingat</td><td>Bawa laporan penjualan; pengingat 30 menit sebelumnya</td></tr></table></div></div>
+  <div class="lesson-section"><h2>C. Tiga Prinsip Menyusun Agenda</h2><div class="callout"><b>1. Penting dan mendesak didahulukan.</b> Bila dua kegiatan berbenturan, pertahankan kegiatan yang paling penting dan mendesak, lalu usulkan kegiatan lain untuk dijadwalkan ulang. Pertimbangkan jumlah peserta, dampak bila dibatalkan, dan batas waktunya.</div><div class="callout"><b>2. Beri waktu jeda.</b> Sediakan waktu untuk perjalanan, persiapan, atau istirahat. Contoh: perjalanan ke lokasi kegiatan membutuhkan 30 menit, sehingga pimpinan berangkat sekurang-kurangnya 30 menit sebelum acara dimulai.</div><div class="callout"><b>3. Hindari bentrok.</b> Satu waktu hanya untuk satu kegiatan. Periksa jam mulai dan jam selesai setiap kegiatan sebelum mencatatnya.</div></div>
+  <div class="lesson-section"><h2>D. Langkah Mencatat Acara pada Google Calendar</h2><ol><li>Buka Google Calendar, pilih tanggal yang dimaksud, klik <b>Buat</b>, lalu pilih <b>Acara</b>.</li><li>Ketik judul acara yang jelas dan singkat.</li><li>Atur tanggal, jam mulai, dan jam selesai.</li><li>Isi lokasi, lalu tambahkan tamu atau tuliskan nama pihak terkait pada deskripsi.</li><li>Tulis keterangan persiapan pada deskripsi dan atur pengingat, kemudian simpan.</li><li>Buka tampilan harian untuk memeriksa urutan kegiatan, bentrok, dan waktu jeda.</li></ol><div class="callout warning"><b>Catatan:</b> Pada latihan, jangan memasukkan surel atau nomor telepon asli ke dalam acara. Cukup tuliskan nama pihak terkait.</div></div>
+  <div class="lesson-section"><h2>E. Contoh Agenda yang Sudah Tersusun</h2><p>Agenda Ibu Ratna Wijaya, Direktur PT Maju Bersama, Senin, 14 Desember 2026 <span class="pill">Data fiktif</span></p><div class="table-scroll"><table><tr><th>Waktu</th><th>Kegiatan</th><th>Tempat</th><th>Pihak terkait</th><th>Keterangan persiapan</th></tr><tr><td>08.00–09.30</td><td>Rapat koordinasi</td><td>Ruang Rapat Lantai 2</td><td>Para manajer divisi</td><td>Bawa laporan penjualan bulan lalu</td></tr><tr><td>10.00–11.00</td><td>Menerima kunjungan PT Sinar Abadi</td><td>Ruang Tamu Direksi</td><td>Bapak Dimas</td><td>Siapkan proposal kerja sama dan jamuan; berangkat ke restoran pukul 11.30</td></tr><tr><td>12.00–13.00</td><td>Makan siang kerja</td><td>Restoran Taman Sari</td><td>Ibu Sari, Dinas Perdagangan</td><td>Reservasi meja untuk 3 orang; perjalanan ±20 menit</td></tr></table></div><p class="muted">Agenda berurutan, tidak bentrok, dan memuat waktu jeda perjalanan.</p></div>
+  <div class="lesson-section"><h2>F. Contoh Menyelesaikan Jadwal Bentrok</h2><p><b>Kasus:</b> Direktur memiliki rapat evaluasi bulanan pukul 10.00–11.30 dan wawancara calon karyawan pukul 10.30–11.30.</p><ul><li><b>Keputusan:</b> Rapat evaluasi didahulukan; wawancara digeser menjadi 11.45–12.45.</li><li><b>Alasan:</b> Rapat evaluasi lebih penting dan melibatkan banyak peserta. Jadwal baru menghilangkan bentrok dan memberi jeda 15 menit.</li><li><b>Tindak lanjut:</b> Ubah jam acara wawancara pada Google Calendar, simpan, lalu beri tahu pihak terkait.</li></ul></div>
+  <div class="lesson-section"><h2>G. Istilah Penting</h2><dl><dt><b>Agenda</b></dt><dd>Daftar kegiatan pada hari tertentu yang disusun berurutan menurut waktu.</dd><dt><b>Bentrok</b></dt><dd>Dua kegiatan atau lebih yang waktunya saling tumpang tindih.</dd><dt><b>Waktu jeda</b></dt><dd>Waktu antarkegiatan untuk perjalanan, persiapan, atau istirahat.</dd><dt><b>Prioritas</b></dt><dd>Urutan kepentingan kegiatan yang menentukan mana yang didahulukan.</dd><dt><b>Pihak terkait</b></dt><dd>Orang atau lembaga yang terlibat dalam suatu kegiatan.</dd><dt><b>Pengingat</b></dt><dd>Notifikasi pada kalender yang muncul sebelum acara dimulai.</dd></dl></div>
+  <div class="lesson-section"><h2>H. Rangkuman</h2><ol><li>Agenda pimpinan memuat enam unsur: hari dan tanggal, waktu, kegiatan, tempat, pihak terkait, dan keterangan persiapan.</li><li>Agenda disusun dengan tiga prinsip: penting dan mendesak didahulukan, beri waktu jeda, dan hindari bentrok.</li><li>Google Calendar membantu mencatat setiap unsur agenda, memeriksa tampilan harian, dan mengatur pengingat.</li></ol></div>
+ </div>
+ <div style="display:flex;justify-content:flex-end;margin-top:15px"><button class="primary" onclick="showPage('video')">Lanjut ke video →</button></div>
+</section>
+
+<section class="page" id="video">
+ <div class="eyebrow">Video pembelajaran</div><h1>Video dan Demonstrasi</h1><p class="muted">Bagian ini disediakan untuk video penjelasan materi dan demonstrasi penggunaan Google Calendar.</p>
+ <div class="panel">
+  <h2>Video 1 · Pengantar Menyusun Agenda Pimpinan</h2>
+  <div class="video-box"><div class="video-placeholder"><div class="play">▶</div><h3 style="color:white">Video pengantar materi</h3><p>Tambahkan tautan video pembelajaran milik guru pada bagian ini agar peserta didik dapat menonton langsung melalui website.</p></div></div>
+  <p class="muted">Status: tempat video siap diisi. Belum ada file atau tautan video yang disertakan dalam bahan ajar.</p>
+ </div>
+ <div class="panel">
+  <h2>Video 2 · Praktik Google Calendar</h2>
+  <div class="video-box"><div class="video-placeholder"><div class="play">▶</div><h3 style="color:white">Demonstrasi mencatat acara</h3><p>Isi dengan video demonstrasi: membuat acara, mengatur waktu, menambahkan lokasi, menulis pihak terkait, mengatur pengingat, dan memeriksa bentrok jadwal.</p></div></div>
+  <div class="callout">Saran isi video: rekam layar saat membuat satu acara latihan menggunakan data fiktif. Hindari menampilkan alamat surel, nomor telepon, atau informasi pribadi.</div>
+ </div>
+ <button class="primary" onclick="showPage('kuis')">Lanjut ke kuis →</button>
+</section>
+
+<section class="page" id="kuis">
+ <div class="eyebrow">Cek pemahaman</div><h1>Kuis Pembelajaran</h1><p class="muted">Jawab empat pertanyaan berikut berdasarkan materi yang sudah dipelajari.</p>
+ <div class="panel" id="quizForm">
+  <div class="quiz-item"><p>1. Manakah yang termasuk unsur agenda pimpinan?</p><label class="option"><input type="radio" name="q1" value="a"> Warna pakaian pimpinan</label><label class="option"><input type="radio" name="q1" value="b"> Pihak terkait</label><label class="option"><input type="radio" name="q1" value="c"> Hobi pimpinan</label></div>
+  <div class="quiz-item"><p>2. Dua kegiatan memiliki waktu yang berbenturan. Apa prinsip yang perlu digunakan?</p><label class="option"><input type="radio" name="q2" value="a"> Memilih kegiatan secara acak</label><label class="option"><input type="radio" name="q2" value="b"> Menghapus kedua kegiatan</label><label class="option"><input type="radio" name="q2" value="c"> Mendahulukan kegiatan yang paling penting dan mendesak</label></div>
+  <div class="quiz-item"><p>3. Mengapa perlu menyediakan waktu jeda?</p><label class="option"><input type="radio" name="q3" value="a"> Untuk perjalanan, persiapan, atau istirahat</label><label class="option"><input type="radio" name="q3" value="b"> Agar agenda terlihat lebih panjang</label><label class="option"><input type="radio" name="q3" value="c"> Agar dua acara berlangsung bersamaan</label></div>
+  <div class="quiz-item"><p>4. Setelah mengubah jadwal wawancara di Google Calendar, apa tindak lanjutnya?</p><label class="option"><input type="radio" name="q4" value="a"> Membiarkannya tanpa disimpan</label><label class="option"><input type="radio" name="q4" value="b"> Menyimpan perubahan dan memberi tahu pihak terkait</label><label class="option"><input type="radio" name="q4" value="c"> Menghapus nama pihak terkait</label></div>
+  <button class="primary" type="button" onclick="gradeQuiz()">Periksa jawaban</button> <button class="light" type="button" onclick="resetQuiz()">Ulangi</button>
+  <div class="result" id="quizResult" aria-live="polite"></div>
+ </div>
+</section>
+
+<section class="page" id="evaluasi">
+ <div class="eyebrow">Evaluasi akhir</div><h1>Evaluasi Pembelajaran</h1><p class="muted">Gunakan daftar periksa ini untuk menilai kesiapanmu. Evaluasi ini bersifat refleksi mandiri, bukan pengumpulan nilai ke guru.</p>
+ <div class="panel">
+  <h2>Refleksi pemahaman</h2>
+  <div class="eval-row"><label><input type="checkbox"> Saya dapat menjelaskan pengertian agenda pimpinan.</label></div>
+  <div class="eval-row"><label><input type="checkbox"> Saya dapat menyebutkan enam unsur agenda pimpinan.</label></div>
+  <div class="eval-row"><label><input type="checkbox"> Saya dapat menjelaskan tiga prinsip menyusun agenda.</label></div>
+  <div class="eval-row"><label><input type="checkbox"> Saya dapat menentukan kegiatan yang didahulukan ketika jadwal berbenturan.</label></div>
+  <div class="eval-row"><label><input type="checkbox"> Saya memahami langkah mencatat acara pada Google Calendar.</label></div>
+  <div class="eval-row"><label><input type="checkbox"> Saya dapat memeriksa urutan kegiatan, bentrok, dan waktu jeda.</label></div>
+  <div class="callout"><b>Tugas praktik yang disarankan:</b> Buat agenda harian pimpinan berdasarkan minimal tiga kegiatan. Lengkapi enam unsur agenda, perhatikan prioritas, dan pastikan jadwal tidak berbenturan. Gunakan data fiktif saat latihan.</div>
+  <button class="primary" onclick="showPage('materi')">Pelajari ulang materi</button> <button class="light" onclick="showPage('home')">Kembali ke beranda</button>
+ </div>
+</section>
+<footer>Media Pembelajaran · Menyusun Agenda Pimpinan · Kelas XI MPLB Fase F</footer>
+</main>
+</div>
+</div>
+<script>
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+ document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function gradeQuiz(){
+ const key={q1:'b',q2:'c',q3:'a',q4:'b'};let score=0,answered=0;
+ Object.keys(key).forEach(q=>{const a=document.querySelector('input[name="'+q+'"]:checked');if(a){answered++;if(a.value===key[q])score++;}});
+ const box=document.getElementById('quizResult');box.classList.add('show');
+ if(answered<4){box.textContent='Kamu baru menjawab '+answered+' dari 4 soal. Lengkapi semua jawaban terlebih dahulu.';return;}
+ box.innerHTML='<b>Skor kamu: '+score*25+'/100 ('+score+'/4 benar).</b><br>'+(score===4?'Hebat! Semua jawaban benar.':score>=2?'Bagus! Pelajari kembali bagian yang belum kamu kuasai.':'Ayo baca kembali materi, lalu coba lagi.');
+}
+function resetQuiz(){document.getElementById('quizForm').reset();const box=document.getElementById('quizResult');box.classList.remove('show');box.textContent='';}
+</script>
+</body>
+</html>
